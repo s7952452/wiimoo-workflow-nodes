@@ -1,0 +1,8 @@
+{
+  "nodeId": "example.node",
+  "displayName": "示例节点",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}
+
+
