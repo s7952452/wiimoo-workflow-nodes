@@ -1,0 +1,7 @@
+{
+  "nodeId": "flow.if",
+  "displayName": "If 判断",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}
+
