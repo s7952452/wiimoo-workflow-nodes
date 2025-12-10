@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.document.save",
+  "displayName": "保存文档",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.document.export",
+  "displayName": "导出文档",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.history.create",
+  "displayName": "创建历史记录",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

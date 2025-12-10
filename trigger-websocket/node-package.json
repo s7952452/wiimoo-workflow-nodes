@@ -1,0 +1,6 @@
+{
+  "nodeId": "trigger.websocket",
+  "displayName": "WebSocket 触发",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

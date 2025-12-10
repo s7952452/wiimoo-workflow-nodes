@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.layer.query",
+  "displayName": "查询图层",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

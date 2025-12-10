@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.layer.editSmartObject",
+  "displayName": "编辑智能对象内容",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

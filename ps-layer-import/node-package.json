@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.layer.import",
+  "displayName": "导入图层",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

@@ -1,0 +1,6 @@
+{
+  "nodeId": "trigger.manual",
+  "displayName": "手动触发",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

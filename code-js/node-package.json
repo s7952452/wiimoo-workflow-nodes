@@ -1,0 +1,6 @@
+{
+  "nodeId": "code.js",
+  "displayName": "JS 代码",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

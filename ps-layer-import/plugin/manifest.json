@@ -1,0 +1,115 @@
+{
+  "id": "cn.wiimoo.uxp.",
+  "name": "UXP Template Vue3",
+  "version": "1.0.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "PS",
+    "minVersion": "25.2.0"
+  },
+  "featureFlags": {
+    "enableSWCSupport": true
+  },
+  "requiredPermissions": {
+    "allowCodeGenerationFromStrings": true,
+    "clipboard": "readAndWrite",
+    "localFileSystem": "fullAccess",
+    "network": {
+      "domains": [
+        "http://*.wiimoo.cn",
+        "https://*.wiimoo.cn"
+      ]
+    },
+    "launchProcess": {
+      "schemes": [
+        "https",
+        "http",
+        "ws"
+      ],
+      "extensions": []
+    },
+    "webview": {
+      "allow": "yes",
+      "domains": [],
+      "enableMessageBridge": "localAndRemote"
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "index",
+      "label": {
+        "default": "主页"
+      },
+      "minimumSize": {
+        "width": 400,
+        "height": 500
+      },
+      "maximumSize": {
+        "width": 2000,
+        "height": 2000
+      },
+      "preferredDockedSize": {
+        "width": 400,
+        "height": 500
+      },
+      "preferredFloatingSize": {
+        "width": 400,
+        "height": 500
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/dark-panel.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "darkest",
+            "dark",
+            "medium"
+          ]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/light-panel.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "lightest",
+            "light"
+          ]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 23,
+      "height": 23,
+      "path": "icons/plugin.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "darkest",
+        "dark",
+        "medium",
+        "lightest",
+        "light",
+        "all"
+      ],
+      "species": [
+        "pluginList"
+      ]
+    }
+  ]
+}
+

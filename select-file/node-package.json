@@ -1,0 +1,6 @@
+{
+  "nodeId": "select.file",
+  "displayName": "选择文件",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

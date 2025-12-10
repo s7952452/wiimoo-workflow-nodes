@@ -1,0 +1,6 @@
+{
+  "nodeId": "data.filter",
+  "displayName": "数据过滤",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

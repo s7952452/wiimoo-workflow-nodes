@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.document.select",
+  "displayName": "选择文档",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

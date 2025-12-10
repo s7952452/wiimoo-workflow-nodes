@@ -160,24 +160,18 @@ const localConfig = ref<{
 });
 
 // 同步外部配置到本地状态，确保所有属性都有默认值
-// 注意：这个 watch 主要用于初始化时同步外部配置，以及外部配置真正改变时同步
-// 本地更新时，localConfig 已经更新，视图会立即响应，不需要等待 props.config 更新
+// 参考 js 节点的简单逻辑，直接同步配置
 watch(
     () => props.config,
-    (newConfig, oldConfig) => {
+    (newConfig) => {
         // 如果正在本地更新，跳过 watch（避免覆盖本地更新）
+        // 但只在短时间内跳过，避免长时间阻止配置同步
         if (isLocalUpdating.value) {
             console.log("[flow-if] watch skipped because isLocalUpdating is true");
             return;
         }
 
-        // 如果 newConfig 的 conditionType 与当前 localConfig 相同，说明是本地更新触发的，跳过
-        if (newConfig && newConfig.conditionType === localConfig.value.conditionType) {
-            console.log("[flow-if] watch skipped because conditionType matches localConfig (likely from local update)");
-            return;
-        }
-
-        console.log("[flow-if] watch triggered, newConfig:", newConfig, "oldConfig:", oldConfig, "current localConfig:", localConfig.value);
+        console.log("[flow-if] watch triggered, newConfig:", newConfig);
 
         if (newConfig) {
             // 确保条件类型有默认值
@@ -206,24 +200,16 @@ watch(
                 }));
             }
 
-            // 只在值真正改变时才更新，避免循环更新
+            // 构建新的配置对象
             const newLocalConfig = {
                 conditionType,
                 simpleConditions,
                 expression: newConfig.expression || "",
             };
 
-            // 检查是否真的改变了（使用条件类型和表达式作为主要判断，避免对象比较的复杂性）
-            if (
-                localConfig.value.conditionType !== conditionType ||
-                localConfig.value.expression !== (newConfig.expression || "") ||
-                JSON.stringify(localConfig.value.simpleConditions) !== JSON.stringify(simpleConditions)
-            ) {
-                console.log("[flow-if] watch updating localConfig from", localConfig.value, "to", newLocalConfig);
-                localConfig.value = newLocalConfig;
-            } else {
-                console.log("[flow-if] watch skipped update because values are the same");
-            }
+            // 直接更新 localConfig，使用深度复制确保响应式更新
+            localConfig.value = JSON.parse(JSON.stringify(newLocalConfig));
+            console.log("[flow-if] watch updated localConfig to:", localConfig.value);
         } else {
             // 如果没有配置，使用完全默认值
             const defaultConfig = {
@@ -238,15 +224,7 @@ watch(
                 ],
                 expression: "",
             };
-
-            // 检查是否真的改变了
-            if (
-                localConfig.value.conditionType !== defaultConfig.conditionType ||
-                localConfig.value.expression !== defaultConfig.expression ||
-                JSON.stringify(localConfig.value.simpleConditions) !== JSON.stringify(defaultConfig.simpleConditions)
-            ) {
-                localConfig.value = defaultConfig;
-            }
+            localConfig.value = JSON.parse(JSON.stringify(defaultConfig));
         }
     },
     { immediate: true, deep: true }
@@ -341,7 +319,16 @@ function onFieldChange(e: Event, index: number, field: "param1" | "param2") {
     const target = e.target as any;
     const newValue = (target.getAttribute("value") || target.value || "").toString();
     if (localConfig.value.simpleConditions && localConfig.value.simpleConditions[index]) {
-        localConfig.value.simpleConditions[index][field] = newValue;
+        // 创建新的数组和对象，确保响应式更新
+        const newConditions = [...localConfig.value.simpleConditions];
+        newConditions[index] = {
+            ...newConditions[index],
+            [field]: newValue,
+        };
+        localConfig.value = {
+            ...localConfig.value,
+            simpleConditions: newConditions,
+        };
         emit("update:config", localConfig.value);
     }
 }
@@ -350,7 +337,16 @@ function onOperatorChange(e: Event, index: number) {
     const target = e.target as any;
     const val = target.getAttribute("value") || target.value || Operator.equal.value;
     if (localConfig.value.simpleConditions && localConfig.value.simpleConditions[index]) {
-        localConfig.value.simpleConditions[index].operator = val;
+        // 创建新的数组和对象，确保响应式更新
+        const newConditions = [...localConfig.value.simpleConditions];
+        newConditions[index] = {
+            ...newConditions[index],
+            operator: val,
+        };
+        localConfig.value = {
+            ...localConfig.value,
+            simpleConditions: newConditions,
+        };
         emit("update:config", localConfig.value);
     }
 }
@@ -359,7 +355,16 @@ function onConnectorChange(e: Event, index: number) {
     const target = e.target as any;
     const val = target.getAttribute("value") || target.value || Connector.AND.value;
     if (localConfig.value.simpleConditions && localConfig.value.simpleConditions[index]) {
-        localConfig.value.simpleConditions[index].lastConditionConnector = val;
+        // 创建新的数组和对象，确保响应式更新
+        const newConditions = [...localConfig.value.simpleConditions];
+        newConditions[index] = {
+            ...newConditions[index],
+            lastConditionConnector: val,
+        };
+        localConfig.value = {
+            ...localConfig.value,
+            simpleConditions: newConditions,
+        };
         emit("update:config", localConfig.value);
     }
 }
@@ -368,7 +373,16 @@ function onParam2TypeChange(e: Event, index: number) {
     const target = e.target as any;
     const val = target.getAttribute("value") || target.value || Param2Type.string.value;
     if (localConfig.value.simpleConditions && localConfig.value.simpleConditions[index]) {
-        localConfig.value.simpleConditions[index].param2Type = val;
+        // 创建新的数组和对象，确保响应式更新
+        const newConditions = [...localConfig.value.simpleConditions];
+        newConditions[index] = {
+            ...newConditions[index],
+            param2Type: val,
+        };
+        localConfig.value = {
+            ...localConfig.value,
+            simpleConditions: newConditions,
+        };
         emit("update:config", localConfig.value);
     }
 }

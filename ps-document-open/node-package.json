@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.document.open",
+  "displayName": "打开文档",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

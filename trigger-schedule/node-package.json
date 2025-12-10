@@ -1,0 +1,6 @@
+{
+  "nodeId": "trigger.schedule",
+  "displayName": "定时触发",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.layer.select",
+  "displayName": "选择图层",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.document.close",
+  "displayName": "关闭文档",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}

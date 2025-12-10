@@ -1,0 +1,6 @@
+{
+  "nodeId": "ps.layer.delete",
+  "displayName": "删除图层",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}
