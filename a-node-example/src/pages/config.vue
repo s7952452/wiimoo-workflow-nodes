@@ -1,6 +1,6 @@
 <template>
     <div class="example-node-config" style="padding: 12px">
-        <sp-field-label for="message">输出消息2</sp-field-label>
+        <sp-field-label for="message">输出消息1</sp-field-label>
         <sp-textfield id="message" :value="config.message || ''" @change="onMessageChange" style="width: 100%"></sp-textfield>
     </div>
 </template>

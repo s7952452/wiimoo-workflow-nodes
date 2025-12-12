@@ -3,9 +3,19 @@ import type { ExecuteFunctions, NodeExecutionModel } from "wiimoo-workflow-node-
 const ps = require("photoshop");
 const uxpapi = require("uxp");
 
-async function saveDocument() {
+async function saveDocument(targetDocId?: number) {
     return await ps.core.executeAsModal(
         async () => {
+            // 如果需要指定文档，先设置活动文档（必须在 modal scope 内）
+            if (targetDocId) {
+                const doc = ps.app.documents.find((d: any) => d.id === targetDocId);
+                if (doc) {
+                    ps.app.activeDocument = doc;
+                } else {
+                    throw new Error(`找不到文档ID: ${targetDocId}`);
+                }
+            }
+
             const doc = ps.app.activeDocument;
             if (!doc) {
                 throw new Error("没有活动文档");
@@ -23,9 +33,19 @@ async function saveDocument() {
     );
 }
 
-async function saveDocumentAs(savePath: string, fileName: string, format: string = "psd") {
+async function saveDocumentAs(savePath: string, fileName: string, format: string = "psd", targetDocId?: number) {
     return await ps.core.executeAsModal(
         async () => {
+            // 如果需要指定文档，先设置活动文档（必须在 modal scope 内）
+            if (targetDocId) {
+                const doc = ps.app.documents.find((d: any) => d.id === targetDocId);
+                if (doc) {
+                    ps.app.activeDocument = doc;
+                } else {
+                    throw new Error(`找不到文档ID: ${targetDocId}`);
+                }
+            }
+
             const doc = ps.app.activeDocument;
             if (!doc) {
                 throw new Error("没有活动文档");
@@ -82,16 +102,9 @@ export async function execute(context: ExecuteFunctions): Promise<NodeExecutionM
             context.log(`[ps.document.save] 目标文档：指定文档ID - ${targetDocId}`);
         }
 
-        if (targetDocId) {
-            const doc = ps.app.documents.find((d: any) => d.id === targetDocId);
-            if (doc) {
-                ps.app.activeDocument = doc;
-            }
-        }
-
         if (mode === "save") {
             context.log("保存文档（save 模式）");
-            const result = await saveDocument();
+            const result = await saveDocument(targetDocId);
 
             const resultItem: NodeExecutionModel = {
                 json: {
@@ -101,14 +114,14 @@ export async function execute(context: ExecuteFunctions): Promise<NodeExecutionM
                 },
             };
 
-            return [resultItem];
+            return [[resultItem]];
         } else if (mode === "saveAs") {
             if (!savePath) {
                 throw new Error("另存为模式需要指定保存路径");
             }
 
             context.log(`另存为文档: ${fileName}.${format}`);
-            const result = await saveDocumentAs(savePath, fileName, format);
+            const result = await saveDocumentAs(savePath, fileName, format, targetDocId);
 
             const resultItem: NodeExecutionModel = {
                 json: {
@@ -120,7 +133,7 @@ export async function execute(context: ExecuteFunctions): Promise<NodeExecutionM
                 },
             };
 
-            return [resultItem];
+            return [[resultItem]];
         }
 
         throw new Error("未知的保存模式: " + mode);
