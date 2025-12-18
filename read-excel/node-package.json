@@ -1,0 +1,7 @@
+{
+  "nodeId": "read.excel",
+  "displayName": "读取 Excel",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}
+
