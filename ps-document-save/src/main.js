@@ -6,10 +6,23 @@ import "./assets/tailwind.css";
 
 // Polyfill for WorkflowNodeSdk when running as standalone UXP plugin
 if (typeof globalThis.WorkflowNodeSdk === "undefined") {
-    // Dynamically import the SDK if not already defined globally
-    // This assumes the SDK is bundled with the main.js for standalone mode
-    const WorkflowNodeSdk = require("wiimoo-workflow-node-sdk");
-    globalThis.WorkflowNodeSdk = WorkflowNodeSdk;
+    try {
+        // Try to require the SDK (will work if not externalized)
+        const WorkflowNodeSdk = require("wiimoo-workflow-node-sdk");
+        globalThis.WorkflowNodeSdk = WorkflowNodeSdk;
+    } catch (e) {
+        // If require fails (SDK is externalized), provide a minimal mock
+        console.warn("WorkflowNodeSdk not available, using mock for standalone mode");
+        globalThis.WorkflowNodeSdk = {
+            RunMode: {
+                All: { label: "全部", value: "all" },
+                Each: { label: "逐个", value: "each" }
+            },
+            registerNodeType: () => {},
+            registerNodeConfig: () => {},
+            registerNodeExecute: () => {}
+        };
+    }
 }
 
 const { entrypoints } = require("uxp");

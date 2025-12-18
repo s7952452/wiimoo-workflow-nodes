@@ -12,7 +12,7 @@ if "%BUILD_ENV%"=="" set BUILD_ENV=dev
 echo 构建环境: %BUILD_ENV%
 echo.
 
-set NODE_DIRS=a-node-example flow-if flow-loop code-js ps-layer-edit-smart-object select-file ps-layer-import ps-layer-select ps-layer-delete ps-layer-query ps-history-create ps-history-restore ps-document-export ps-document-save ps-document-close ps-document-select ps-document-open data-filter trigger-manual trigger-schedule trigger-websocket
+set NODE_DIRS=a-node-example flow-if flow-loop code-js form-input ps-layer-edit-smart-object select-file ps-layer-import ps-layer-select ps-layer-delete ps-layer-query ps-history-create ps-history-restore ps-document-export ps-document-save ps-document-close ps-document-select ps-document-open data-filter trigger-manual trigger-schedule trigger-websocket
 
 set SUCCESS_COUNT=0
 set FAIL_COUNT=0

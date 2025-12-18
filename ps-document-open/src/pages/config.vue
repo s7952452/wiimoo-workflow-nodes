@@ -25,8 +25,8 @@
             <sp-label class="text-xs">文件路径表达式（必填）</sp-label>
             <sp-textfield :value="inputExpression" @change="onInputExpressionChange" />
             <div class="mt-2 text-xs text-gray-600">
-                <div>• 支持单个路径：{{$json.path}}</div>
-                <div>• 支持路径列表：{{$json.files}}</div>
+                <div>• 支持单个路径：{{ "$json.path" }}</div>
+                <div>• 支持路径列表：{{ "$json.files" }}</div>
             </div>
         </div>
 

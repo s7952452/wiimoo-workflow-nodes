@@ -24,7 +24,7 @@
         <div v-if="docMode === 'input'">
             <sp-label class="text-xs">文档ID</sp-label>
             <sp-textfield :value="docInput" @change="onDocInputChange">
-                <sp-label slot="label">文档ID或表达式（如：123 或 {{$node('节点ID').json.document.id}}）</sp-label>
+                <sp-label slot="label">文档ID或表达式（如：123 或 {{ "$node('节点ID').json.document.id" }}）</sp-label>
             </sp-textfield>
         </div>
 
@@ -52,7 +52,7 @@
         <div v-if="layerMode === 'input'">
             <sp-label class="text-xs">图层ID</sp-label>
             <sp-textfield :value="layerInput" @change="onLayerInputChange">
-                <sp-label slot="label">图层ID或表达式（如：456 或 {{$node('节点ID').json.layerId}}）</sp-label>
+                <sp-label slot="label">图层ID或表达式（如：456 或 {{ "$node('节点ID').json.layerId" }}）</sp-label>
             </sp-textfield>
         </div>
 

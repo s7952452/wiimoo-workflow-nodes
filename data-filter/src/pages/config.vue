@@ -36,7 +36,7 @@
         <div v-if="mode === 'expression'">
             <sp-label class="text-xs">过滤表达式</sp-label>
             <sp-textfield :value="expression" @change="onExpressionChange">
-                <sp-label slot="label">如: {{$json.fileType}} === "template"</sp-label>
+                <sp-label slot="label">如: {{ "$json.fileType" }} === "template"</sp-label>
             </sp-textfield>
         </div>
 
@@ -46,7 +46,7 @@
                 <div v-if="mode === 'simple'">• 简单匹配：使用键值对匹配（AND逻辑）</div>
                 <div v-if="mode === 'simple'">• 示例：fileType=template,priority=high</div>
                 <div v-if="mode === 'expression'">• 表达式：支持 JavaScript 表达式，使用 {{ }} 包裹变量</div>
-                <div v-if="mode === 'expression'">• 示例：{{$json.fileType}} === "template"</div>
+                <div v-if="mode === 'expression'">• 示例：{{ "$json.fileType" }} === "template"</div>
                 <div>• 只有满足条件的数据项会被输出</div>
             </div>
         </div>

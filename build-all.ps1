@@ -17,6 +17,7 @@ $nodeDirs = @(
     "flow-if",
     "flow-loop",
     "code-js",
+    "form-input",
     "ps-layer-edit-smart-object",
     "select-file",
     "ps-layer-import",
