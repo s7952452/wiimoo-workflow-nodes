@@ -1,0 +1,6 @@
+{
+  "nodeId": "http.request",
+  "displayName": "HTTP 请求",
+  "version": "0.0.1",
+  "entry": "node-package.js"
+}
