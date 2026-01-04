@@ -15,7 +15,7 @@
                 </sp-menu>
             </sp-dropdown>
         </div>
-        <sp-textarea :value="code" @change="onChange" style="height: 500px; width: 100%; min-height: 400px" />
+        <sp-textarea :value="code" @change="onChange" style="height: 200px; width: 100%; min-height: 100px" />
         <sp-label class="text-xs">保存后点击"运行选中节点"将在受控环境中执行以上代码。</sp-label>
     </div>
 </template>
