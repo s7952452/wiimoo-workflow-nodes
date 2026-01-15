@@ -3222,8 +3222,10 @@ which@^2.0.1:
   dependencies:
     isexe "^2.0.0"
 
-"wiimoo-workflow-node-sdk@file:../../workflow-sdk":
+wiimoo-workflow-node-sdk@^0.0.1:
   version "0.0.1"
+  resolved "https://registry.yarnpkg.com/wiimoo-workflow-node-sdk/-/wiimoo-workflow-node-sdk-0.0.1.tgz#f5288598ae0594c58eba74301349be91e75c29ad"
+  integrity sha512-nK0Gb+M+w65yoUyJ+WhufoWRtrl71xt4jh2W8vq2sUv8hl5T5YFzyHAEtxA+NKKKQ7zXbfrEnQ2I976gitOMSA==
 
 wildcard@^2.0.0:
   version "2.0.1"
